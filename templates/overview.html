@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Pipeline Overview – FinCorpCRM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Pipeline overview</h1>
+<a href="{{ url_for('new_prospect') }}" class="btn btn-primary">+ Add prospect</a>
+
+<h2>Stage summary</h2>
+<div class="stage-grid">
+    {% for stage, count in counts.items() %}
+        <div class="stage-count">
+            <span class="count">{{ count }}</span>
+            <div class="name">{{ stage }}</div>
+        </div>
+    {% endfor %}
+</div>
+
+<h2>Pending calls</h2>
+{% if pending_weeks %}
+    {% for wk in pending_weeks %}
+        <div class="week-group {% if wk.is_overdue %}overdue{% endif %}">
+            <div class="week-header">
+                {% if wk.is_this_week %}This week &mdash;
+                {% elif wk.is_overdue %}Overdue &mdash;
+                {% else %}Week of {% endif %}
+                {{ wk.week_start.strftime('%d %b') }}&ndash;{{ wk.week_end.strftime('%d %b %Y') }}
+            </div>
+            <ul class="prospect-list">
+                {% for p in wk.prospects %}
+                    <li>
+                        <span class="call-date-badge {% if p.next_call_date < today %}overdue{% endif %}">
+                            {{ p.next_call_date.strftime('%a %d %b') }}
+                        </span>
+                        <a class="p-name" href="{{ url_for('prospect_detail_view', prospect_id=p.id) }}">{{ p.full_name }}</a>
+                        {% if p.company %}<span class="p-company">/ {{ p.company }}</span>{% endif %}
+                        <span class="stage-badge">{{ p.stage }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="muted">No calls scheduled.</p>
+{% endif %}
+
+<h2>All prospects</h2>
+<ul class="prospect-list">
+    {% for p in prospects %}
+        <li>
+            <a class="p-name" href="{{ url_for('prospect_detail_view', prospect_id=p.id) }}">{{ p.full_name }}</a>
+            {% if p.company %}<span class="p-company">/ {{ p.company }}</span>{% endif %}
+            <span class="stage-badge">{{ p.stage }}</span>
+            {% if p.email %}
+                <span class="p-meta"><a href="mailto:{{ p.email }}">{{ p.email }}</a></span>
+            {% endif %}
+            {% if p.phone %}
+                <span class="p-meta">{{ p.phone }}</span>
+            {% endif %}
+        </li>
+    {% else %}
+        <li><span class="muted">No prospects yet.</span></li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+/* FinCorpCRM – shared stylesheet */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 40px;
+    max-width: 900px;
+    color: #222;
+    background: #fff;
+}
+
+a { color: #0066cc; }
+a:hover { text-decoration: underline; }
+
+h1 { margin: 0 0 8px 0; font-size: 1.8em; }
+h2 { border-bottom: 1px solid #ddd; padding-bottom: 6px; margin-top: 28px; }
+
+/* ── Navigation bar ── */
+nav {
+    margin-bottom: 24px;
+    font-size: 0.9em;
+}
+nav a {
+    margin-right: 16px;
+    text-decoration: none;
+    color: #0066cc;
+}
+nav a:hover { text-decoration: underline; }
+
+/* ── Page footer links ── */
+.page-footer {
+    margin-top: 32px;
+    font-size: 0.9em;
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+}
+.page-footer a { margin-right: 16px; }
+
+/* ── Buttons ── */
+.btn {
+    display: inline-block;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn-primary { background: #0066cc; color: #fff; }
+.btn-primary:hover { background: #0055aa; color: #fff; text-decoration: none; }
+.btn-secondary { background: #eee; color: #333; border: 1px solid #ccc; }
+.btn-secondary:hover { background: #ddd; }
+
+/* ── Stage badge ── */
+.stage-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: #0066cc;
+    color: #fff;
+    font-size: 0.78em;
+    font-weight: normal;
+    vertical-align: middle;
+}
+
+/* ── Stage count cards (overview) ── */
+.stage-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 24px 0;
+}
+.stage-count {
+    flex: 1 1 120px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 14px 18px;
+    background: #f9f9f9;
+    text-align: center;
+}
+.stage-count .count {
+    display: block;
+    font-size: 2em;
+    font-weight: bold;
+    color: #0066cc;
+    line-height: 1.1;
+}
+.stage-count .name {
+    font-size: 0.8em;
+    color: #555;
+    margin-top: 4px;
+}
+
+/* ── Prospect list (overview) ── */
+.prospect-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.prospect-list li {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 10px 14px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    background: #fff;
+}
+.prospect-list li:hover { background: #f5f8ff; }
+.prospect-list .p-name { font-weight: bold; font-size: 1em; }
+.prospect-list .p-company { color: #444; }
+.prospect-list .p-meta { color: #777; font-size: 0.88em; }
+
+/* ── Generic card ── */
+.card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    background: #f9f9f9;
+}
+
+/* ── Contact card key-value grid ── */
+.fields {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 16px;
+    font-size: 0.95em;
+}
+.fields .label {
+    font-weight: bold;
+    color: #555;
+}
+
+/* ── Forms ── */
+.form-card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 24px;
+    background: #f9f9f9;
+    max-width: 480px;
+}
+.form-row { margin-bottom: 14px; }
+.form-row label {
+    display: block;
+    font-size: 0.88em;
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 4px;
+}
+.form-row input,
+.form-row select,
+.form-row textarea {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95em;
+    font-family: inherit;
+    background: #fff;
+}
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+    outline: 2px solid #0066cc;
+    border-color: #0066cc;
+}
+.form-row textarea { height: 100px; resize: vertical; }
+
+/* inline form row (move-stage etc.) */
+.form-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.form-inline select,
+.form-inline input[type="text"],
+.form-inline input[type="email"] {
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: inherit;
+    background: #fff;
+}
+.form-inline label { font-size: 0.9em; font-weight: bold; color: #444; }
+
+/* ── Interaction history ── */
+.interaction {
+    position: relative;
+    border-left: 3px solid #0066cc;
+    padding: 10px 36px 10px 16px; /* right padding reserves space for the × */
+    margin-bottom: 16px;
+    background: #fafafa;
+    border-radius: 0 4px 4px 0;
+}
+.interaction .meta {
+    font-size: 0.8em;
+    color: #777;
+    margin-bottom: 6px;
+}
+.interaction .body {
+    white-space: pre-wrap;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+.btn-delete {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: none;
+    border: none;
+    color: #bbb;
+    font-size: 1.1em;
+    line-height: 1;
+    padding: 2px 5px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: inherit;
+}
+.btn-delete:hover {
+    color: #c0392b;
+    background: #fde8e8;
+}
+
+/* ── Call date badge ── */
+.call-date-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 12px;
+    background: #e8f4e8;
+    color: #2a7a2a;
+    border: 1px solid #b3d9b3;
+    font-size: 0.82em;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.call-date-badge.overdue {
+    background: #fde8e8;
+    color: #c0392b;
+    border-color: #f5b8b8;
+}
+
+/* ── Pending calls week groups ── */
+.week-group {
+    margin-bottom: 20px;
+}
+.week-header {
+    font-size: 0.85em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #555;
+    padding: 4px 0;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #e0e0e0;
+}
+.week-group.overdue .week-header {
+    color: #c0392b;
+    border-bottom-color: #f5b8b8;
+}
+
+/* ── Misc ── */
+.muted { color: #888; font-style: italic; }

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>New Prospect – FinCorpCRM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('overview') }}">&larr; Pipeline overview</a>
+</nav>
+
+<h1>Create new prospect</h1>
+
+<div class="form-card">
+    <form method="post">
+        <div class="form-row">
+            <label for="first_name">First name <span style="color:#c00">*</span></label>
+            <input type="text" id="first_name" name="first_name" required>
+        </div>
+        <div class="form-row">
+            <label for="surname">Surname</label>
+            <input type="text" id="surname" name="surname">
+        </div>
+        <div class="form-row">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company">
+        </div>
+        <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+        </div>
+        <div class="form-row">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone">
+        </div>
+        <div class="form-row">
+            <label for="stage">Stage</label>
+            <select id="stage" name="stage">
+                {% for s in stages %}
+                    <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Create prospect</button>
+    </form>
+</div>
+
+</body>
+</html>

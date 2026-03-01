@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ prospect.full_name }} – Detail</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('overview') }}">&larr; Pipeline overview</a>
+    <a href="{{ url_for('prospect_detail', prospect_id=prospect.id) }}">Edit / manage prospect</a>
+</nav>
+
+<!-- Contact card -->
+<div class="card">
+    <h1>{{ prospect.full_name }}</h1>
+    <span class="stage-badge">{{ prospect.stage }}</span>
+
+    <div class="fields" style="margin-top: 14px;">
+        {% if prospect.company %}
+            <span class="label">Company</span>
+            <span>{{ prospect.company }}</span>
+        {% endif %}
+
+        <span class="label">Email</span>
+        <span>
+            {% if prospect.email %}
+                <a href="mailto:{{ prospect.email }}">{{ prospect.email }}</a>
+            {% else %}
+                <em class="muted">not set</em>
+            {% endif %}
+        </span>
+
+        <span class="label">Phone</span>
+        <span>
+            {% if prospect.phone %}
+                {{ prospect.phone }}
+            {% else %}
+                <em class="muted">not set</em>
+            {% endif %}
+        </span>
+
+        <span class="label">Next call</span>
+        <span>
+            {% if prospect.next_call_date %}
+                <span class="call-date-badge">{{ prospect.next_call_date.strftime('%a %d %b %Y') }}</span>
+            {% else %}
+                <em class="muted">not scheduled</em>
+            {% endif %}
+        </span>
+    </div>
+</div>
+
+<!-- Communication history -->
+<h2>Communication history</h2>
+
+{% if interactions %}
+    {% for i in interactions %}
+        <div class="interaction">
+            <form method="post" action="{{ url_for('delete_interaction', interaction_id=i.id) }}">
+                <button type="submit" class="btn-delete" title="Delete this entry">&times;</button>
+            </form>
+            <div class="meta">{{ i.timestamp.strftime('%d %b %Y, %H:%M') }} UTC</div>
+            <div class="body">{{ i.text }}</div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="muted">No interactions recorded yet.</p>
+{% endif %}
+
+</body>
+</html>

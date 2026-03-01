@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ prospect.full_name }} – Edit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="{{ url_for('overview') }}">&larr; Pipeline overview</a>
+    <a href="{{ url_for('prospect_detail_view', prospect_id=prospect.id) }}">View prospect detail</a>
+</nav>
+
+<h1>
+    {{ prospect.full_name }}
+    <span class="stage-badge">{{ prospect.stage }}</span>
+</h1>
+
+<h2>Update contact details</h2>
+<div class="form-card">
+    <form method="post">
+        <div class="form-row">
+            <label for="first_name">First name <span style="color:#c00">*</span></label>
+            <input type="text" id="first_name" name="first_name" value="{{ prospect.first_name }}" required>
+        </div>
+        <div class="form-row">
+            <label for="surname">Surname</label>
+            <input type="text" id="surname" name="surname" value="{{ prospect.surname or '' }}">
+        </div>
+        <div class="form-row">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" value="{{ prospect.company or '' }}">
+        </div>
+        <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ prospect.email or '' }}">
+        </div>
+        <div class="form-row">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" value="{{ prospect.phone or '' }}">
+        </div>
+        <div class="form-row">
+            <label for="next_call_date">Next call date</label>
+            <input type="date" id="next_call_date" name="next_call_date"
+                   value="{{ prospect.next_call_date.isoformat() if prospect.next_call_date else '' }}">
+        </div>
+        <button name="update_contact" type="submit" class="btn btn-primary">Update contact</button>
+    </form>
+</div>
+
+<h2>Move stage</h2>
+<form method="post" class="form-inline">
+    <label for="new_stage">Move to:</label>
+    <select id="new_stage" name="new_stage">
+        {% for s in stages %}
+            <option value="{{ s }}" {% if s == prospect.stage %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+    </select>
+    <button name="move_stage" type="submit" class="btn btn-secondary">Move</button>
+</form>
+
+<h2>Add interaction</h2>
+<div class="form-card">
+    <form method="post">
+        <div class="form-row">
+            <label for="note_text">Note or email text</label>
+            <textarea id="note_text" name="note_text"></textarea>
+        </div>
+        <button name="add_note" type="submit" class="btn btn-primary">Add</button>
+    </form>
+</div>
+
+<h2>Interaction history</h2>
+{% if interactions %}
+    {% for i in interactions %}
+        <div class="interaction">
+            <form method="post" action="{{ url_for('delete_interaction', interaction_id=i.id) }}">
+                <button type="submit" class="btn-delete" title="Delete this entry">&times;</button>
+            </form>
+            <div class="meta">{{ i.timestamp.strftime('%d %b %Y, %H:%M') }} UTC</div>
+            <div class="body">{{ i.text }}</div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="muted">No interactions yet.</p>
+{% endif %}
+
+<div class="page-footer">
+    <a href="{{ url_for('overview') }}">Back to overview</a>
+    <a href="{{ url_for('prospect_detail_view', prospect_id=prospect.id) }}">View prospect detail</a>
+</div>
+
+</body>
+</html>
